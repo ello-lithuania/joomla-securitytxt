@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_securitytxt</name>
+	<author>Justas Arbatauskis</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Justas Arbatauskis</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>info@kokybiskasvetaine.lt</authorEmail>
+	<authorUrl>https://kokybiskasvetaine.lt</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_SECURITYTXT_XML_DESCRIPTION</description>
+	<namespace path="src">KokybiskaSvetaine\Plugin\System\SecurityTxt</namespace>
+	<files>
+		<folder plugin="securitytxt">services</folder>
+		<folder>src</folder>
+		<folder>language</folder>
+		<filename>LICENSE.txt</filename>
+	</files>
+	<config>
+		<fields name="params" addruleprefix="KokybiskaSvetaine\Plugin\System\SecurityTxt\Rule">
+			<fieldset name="basic">
+				<field name="contact" type="textarea" rows="3" filter="raw" required="true" validate="contact"
+					label="PLG_SYSTEM_SECURITYTXT_CONTACT_LABEL" description="PLG_SYSTEM_SECURITYTXT_CONTACT_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_CONTACT_ERROR" hint="mailto:security@example.com" />
+				<field name="expires" type="text" filter="string" required="true" validate="expires"
+					label="PLG_SYSTEM_SECURITYTXT_EXPIRES_LABEL" description="PLG_SYSTEM_SECURITYTXT_EXPIRES_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_EXPIRES_ERROR" hint="YYYY-MM-DD" />
+				<field name="languages" type="text" filter="string" validate="languages"
+					label="PLG_SYSTEM_SECURITYTXT_LANGUAGES_LABEL" description="PLG_SYSTEM_SECURITYTXT_LANGUAGES_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_LANGUAGES_ERROR" hint="en, lt" />
+				<field name="canonical" type="textarea" rows="2" filter="raw" validate="httpslines"
+					label="PLG_SYSTEM_SECURITYTXT_CANONICAL_LABEL" description="PLG_SYSTEM_SECURITYTXT_CANONICAL_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_URL_ERROR" />
+				<field name="policy" type="textarea" rows="2" filter="raw" validate="httpslines"
+					label="PLG_SYSTEM_SECURITYTXT_POLICY_LABEL" description="PLG_SYSTEM_SECURITYTXT_POLICY_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_URL_ERROR" />
+				<field name="encryption" type="textarea" rows="2" filter="raw" validate="httpslines"
+					label="PLG_SYSTEM_SECURITYTXT_ENCRYPTION_LABEL" description="PLG_SYSTEM_SECURITYTXT_ENCRYPTION_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_URL_ERROR" />
+				<field name="acknowledgments" type="textarea" rows="2" filter="raw" validate="httpslines"
+					label="PLG_SYSTEM_SECURITYTXT_ACKNOWLEDGMENTS_LABEL" description="PLG_SYSTEM_SECURITYTXT_ACKNOWLEDGMENTS_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_URL_ERROR" />
+				<field name="hiring" type="textarea" rows="2" filter="raw" validate="httpslines"
+					label="PLG_SYSTEM_SECURITYTXT_HIRING_LABEL" description="PLG_SYSTEM_SECURITYTXT_HIRING_DESC"
+					message="PLG_SYSTEM_SECURITYTXT_URL_ERROR" />
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" name="Security.txt">https://raw.githubusercontent.com/ello-lithuania/joomla-securitytxt/main/update.xml</server>
+	</updateservers>
+</extension>
